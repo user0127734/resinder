@@ -20,7 +20,7 @@ export default function SearchPage() {
   const [coords, setCoords] = useState<{ lat: number; lon: number } | null>(null);
   const [radius, setRadius] = useState("25");
   const [category, setCategory] = useState("all");
-  const [source, setSource] = useState<"osm" | "google">("osm");
+  const [source, setSource] = useState<"osm" | "google" | "apple">("osm");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [data, setData] = useState<SearchResponse | null>(null);
@@ -175,8 +175,9 @@ export default function SearchPage() {
           </div>
           <div className="sm:col-span-2">
             <label htmlFor="src" className="label">Data source</label>
-            <select id="src" className="field" value={source} onChange={(e) => setSource(e.target.value as "osm" | "google")}>
+            <select id="src" className="field" value={source} onChange={(e) => setSource(e.target.value as "osm" | "google" | "apple")}>
               <option value="osm">OpenStreetMap (free)</option>
+              <option value="apple">Apple Maps (uses SerpApi)</option>
               <option value="google">Google Places (needs key)</option>
             </select>
           </div>
